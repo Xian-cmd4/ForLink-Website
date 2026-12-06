@@ -1,0 +1,159 @@
+/* ForLink login — uses the same tokens as style.css */
+:root {
+  --blue: #1769e0;
+  --white: #ffffff;
+  --navy: #101828;
+  --navy-2: #1d2939;
+  --text-muted: #344054;
+  --text-soft: #475467;
+  --line: #e4e7ec;
+  --on-navy-muted: #d0d5dd;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  margin: 0; min-height: 100%;
+  background: var(--white); color: var(--navy);
+  font-family: var(--font-body); line-height: 1.5;
+}
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--blue); outline-offset: 3px;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+.login {
+  min-height: 100vh; padding-top: 24px; padding-bottom: 24px;
+  display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch;
+}
+
+.logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 26px;
+  letter-spacing: -0.02em; text-decoration: none;
+}
+
+/* ---------- Navy side panel ---------- */
+.side {
+  flex: 1 1 420px; min-width: 0;
+  background: var(--navy); color: var(--white);
+  border-radius: 24px; padding: 32px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+}
+
+.side-logo { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+
+.side-logo img { width: 100%; max-width: 220px; max-height: 100%; height: auto; object-fit: contain; }
+
+.side h2 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(36px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em;
+  margin-bottom: 32px;
+}
+.mark {
+  background: var(--blue); color: var(--white);
+  padding: 0 0.18em; border-radius: 0.12em; display: inline-block; line-height: 1.02;
+}
+.mini-col {
+  background: rgba(255,255,255,.05); border-radius: 16px; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px; max-width: 340px;
+}
+.mini-head { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; padding: 2px 2px 6px; }
+.mini-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.mini-head .name { flex: 1; }
+.mini-head .count { color: var(--on-navy-muted); font-weight: 500; }
+.lead-card {
+  background: var(--navy-2); border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+  padding: 14px; display: flex; flex-direction: column; gap: 4px;
+  animation: pop .25s ease;
+}
+.lead-card:nth-child(3) { animation-delay: .12s; animation-fill-mode: backwards; }
+.lead-card strong { font-size: 16px; }
+.lead-card span { font-size: 14px; color: var(--on-navy-muted); line-height: 1.4; }
+@keyframes pop { from { transform: scale(.96); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* ---------- Form panel ---------- */
+.panel { flex: 1 1 380px; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 24px 0; }
+.form { width: 100%; max-width: 420px; }
+.logo-mobile { display: none; margin-bottom: 28px; }
+
+h1 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 44px; line-height: 1; letter-spacing: -0.035em; margin-bottom: 12px;
+}
+.sub { font-size: 18px; line-height: 1.55; color: var(--text-muted); margin-bottom: 28px; }
+
+.field { margin-bottom: 14px; }
+label { font-weight: 700; font-size: 15px; }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+
+input[type="email"], input[type="password"], input[type="text"] {
+  width: 100%; margin-top: 8px; padding: 14px 16px;
+  font: 400 16px var(--font-body); color: var(--navy);
+  background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+  transition: border-color .15s ease;
+}
+input::placeholder { color: #98a2b3; }
+input:hover { border-color: #98a2b3; }
+input:focus-visible { border-color: var(--blue); outline-offset: 1px; }
+.field.invalid input { border-color: var(--danger); }
+
+.error { margin-top: 6px; min-height: 1.3em; font-size: 14px; color: var(--danger); }
+
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 76px; }
+.toggle {
+  position: absolute; right: 8px; top: 16px;
+  background: none; border: 0; border-radius: 999px; padding: 6px 12px;
+  font: 700 14px var(--font-body); color: var(--text-soft); cursor: pointer;
+}
+.toggle:hover { color: var(--blue); }
+
+.small-link, .switch a { color: var(--blue); font-weight: 700; text-decoration: none; }
+.small-link { font-size: 14px; }
+.small-link:hover, .switch a:hover { text-decoration: underline; }
+
+.check { display: flex; align-items: center; gap: 10px; margin: 4px 0 24px; font-weight: 400; font-size: 15px; color: var(--text-muted); cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--blue); }
+
+.alert { margin-bottom: 18px; padding: 12px 16px; font-size: 15px; color: var(--danger); background: var(--danger-bg); border-radius: 12px; }
+
+/* Buttons (same as style.css) */
+.btn {
+  display: inline-block; padding: 15px 26px; border-radius: 999px;
+  font: 700 16px var(--font-body); text-decoration: none;
+  border: 2px solid transparent; cursor: pointer;
+  transition: filter .15s ease, transform .15s ease;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-blue { background: var(--blue); color: var(--white); }
+.submit { width: 100%; text-align: center; }
+.submit:disabled { cursor: progress; filter: none; transform: none; opacity: .85; }
+
+.spinner {
+  display: none; width: 16px; height: 16px; margin-left: 10px; vertical-align: -3px;
+  border: 2px solid rgba(255,255,255,.4); border-top-color: var(--white);
+  border-radius: 50%; animation: spin .7s linear infinite;
+}
+.submit.loading .spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.switch { margin-top: 24px; text-align: center; font-size: 15px; color: var(--text-soft); }
+
+/* Mobile */
+@media (max-width: 760px) {
+  .side { display: none; }
+  .logo-mobile { display: inline-block; }
+  .panel { align-items: flex-start; }
+  h1 { font-size: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
