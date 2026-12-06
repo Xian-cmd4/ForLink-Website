@@ -1,4 +1,4 @@
-/* ForLink login — uses the same tokens as style.css */
+
 :root {
   --blue: #1769e0;
   --white: #ffffff;
@@ -46,11 +46,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-radius: 24px; padding: 32px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
 }
-
 .side-logo { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
-
 .side-logo img { width: 100%; max-width: 220px; max-height: 100%; height: auto; object-fit: contain; }
-
 .side h2 {
   font-family: var(--font-display); font-weight: 800;
   font-size: clamp(36px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em;
@@ -157,3 +154,11 @@ input:focus-visible { border-color: var(--blue); outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Shared by register + forgot-password ---------- */
+.hint { margin-top: 16px; font-size: 15px; color: var(--text-soft); line-height: 1.55; }
+.link-btn { background: none; border: 0; padding: 0; font: 700 15px var(--font-body); color: var(--blue); cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+.field .check { margin: 0; }
+.field .check a { font-size: inherit; }
+#successBox:not([hidden]) { animation: pop .25s ease; }
